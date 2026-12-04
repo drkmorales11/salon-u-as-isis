@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Luxe Studio | Salón de Uñas y Nail Art</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <header>
+        <div class="logo">Luxe <span>Studio</span></div>
+        <nav>
+            <ul class="menu-principal">
+                <li><button type="button" class="nav-btn activo" data-seccion="citas">Reservar</button></li>
+                <li><button type="button" class="nav-btn" data-seccion="servicios">Servicios</button></li>
+                <li><button type="button" class="nav-btn" data-seccion="galeria">Galería</button></li>
+                <li><button type="button" class="nav-btn" data-seccion="contacto">Contacto</button></li>
+                <li><button type="button" class="nav-btn nav-todo" data-seccion="todo">Ver todo</button></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <div class="hero-content">
+            <span class="badge">Estudio de Manicura & Diseño</span>
+            <h1>Belleza y precisión en cada detalle</h1>
+            <p>Especialistas en manicura de limpieza profunda, gelish, acrílico y diseños personalizados con altos estándares de higiene.</p>
+            <div class="hero-acciones">
+                <button type="button" class="btn ir-reservar">Agendar Cita</button>
+                <button type="button" class="btn btn-secundario ir-servicios">Ver Servicios</button>
+            </div>
+        </div>
+    </section>
+
+    <main class="contenedor-secciones">
+
+        <!-- RESERVAR PRIMERO -->
+        <section id="citas" class="seccion-vista activa">
+            <div class="citas-contenedor">
+                <div class="citas">
+                    <h2>Reserva tu Cita</h2>
+                    <p class="subtitulo-form">Elige servicio, estilo y fecha para calcular tu estimado.</p>
+
+                    <form id="formCita">
+                        <label for="nombre">Nombre Completo</label>
+                        <input type="text" id="nombre" required placeholder="Ej. Sofía Hernández">
+
+                        <label for="telefono">Teléfono / WhatsApp</label>
+                        <input type="tel" id="telefono" required placeholder="Ej. 55 1234 5678">
+
+                        <label for="servicio">Servicio Principal</label>
+                        <select id="servicio" required>
+                            <option value="" data-precio="0">Selecciona un servicio</option>
+                            <option value="Manicura Clásica" data-precio="250">Manicura Clásica ($250 MXN)</option>
+                            <option value="Gelish" data-precio="350">Gelish ($350 MXN)</option>
+                            <option value="Uñas de Acrílico" data-precio="550">Uñas de Acrílico ($550 MXN)</option>
+                        </select>
+
+                        <label for="estilo">Estilo</label>
+                        <select id="estilo" required>
+                            <option value="">Selecciona estilo</option>
+                            <option value="Gelish Nude · Acabado natural" data-extra="0">Gelish Nude (Acabado natural)</option>
+                            <option value="Gelish Soft Pink · Brillo espejo" data-extra="50">Gelish Soft Pink (Brillo espejo · +$50 MXN)</option>
+                            <option value="Acrílico Almendra · Estructura estilizada" data-extra="70">Acrílico Almendra (Estructura estilizada · +$70 MXN)</option>
+                            <option value="Acrílico Clásico · Largo mediano" data-extra="60">Acrílico Clásico (Largo mediano · +$60 MXN)</option>
+                            <option value="Nail Art Detalle · Diseño personalizado" data-extra="120">Nail Art Detalle (Diseño personalizado · +$120 MXN)</option>
+                            <option value="Nail Art Editorial · Efectos y trazos" data-extra="140">Nail Art Editorial (Efectos y trazos · +$140 MXN)</option>
+                        </select>
+
+                        <label for="fecha">Fecha y Hora</label>
+                        <input type="datetime-local" id="fecha" required>
+
+                        <div class="resumen-estimado">
+                            <span>Total estimado:</span>
+                            <strong id="totalEstimado">$0 MXN</strong>
+                        </div>
+
+                        <button type="submit" class="btn btn-completo">Confirmar Reserva</button>
+                    </form>
+
+                    <div id="mensajeExito" class="hidden"></div>
+                </div>
+
+                <div class="panel-citas">
+                    <h3>Citas Registradas</h3>
+                    <p class="subtitulo-form">Se guardan en este navegador para tu demostración.</p>
+                    <ul id="listaCitas" class="lista-citas"></ul>
+                    <button type="button" id="btnLimpiarCitas" class="btn-limpiar">Borrar historial</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- SERVICIOS -->
+        <section id="servicios" class="seccion-vista">
+            <div class="seccion-encabezado">
+                <h2>Servicios y Precios</h2>
+                <p>Precios transparentes y materiales profesionales.</p>
+            </div>
+
+            <div class="servicios-grid">
+                <div class="card">
+                    <span class="etiqueta">Cuidado</span>
+                    <h3>Manicura Clásica</h3>
+                    <p class="precio">$250 MXN</p>
+                    <p class="duracion">Duración aprox: 45 min</p>
+                    <p>Limpieza de cutícula, limado, exfoliación e hidratación con aceite nutritivo.</p>
+                </div>
+
+                <div class="card destacada">
+                    <span class="etiqueta">Más pedido</span>
+                    <h3>Aplicación de Gelish</h3>
+                    <p class="precio">$350 MXN</p>
+                    <p class="duracion">Duración aprox: 60 min</p>
+                    <p>Esmaltado semipermanente de larga duración con acabado brillante o mate.</p>
+                </div>
+
+                <div class="card">
+                    <span class="etiqueta">Estructura</span>
+                    <h3>Uñas de Acrílico</h3>
+                    <p class="precio">$550 MXN</p>
+                    <p class="duracion">Duración aprox: 90 min</p>
+                    <p>Extensión de uñas con acabado limpio y color liso.</p>
+                </div>
+
+                <div class="card">
+                    <span class="etiqueta">Estilos</span>
+                    <h3>Estilos de Diseño</h3>
+                    <p class="precio">Desde $0 a +$140 MXN</p>
+                    <p class="duracion">Catálogo de estilos</p>
+                    <p>Elige estilo Gelish Nude, Soft Pink, Acrílico Almendra, Clásico, Nail Art Detalle o Editorial.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- GALERÍA -->
+        <section id="galeria" class="seccion-vista galeria">
+            <div class="seccion-encabezado">
+                <h2>Galería de Diseños</h2>
+                <p>Filtra por estilo para inspirarte antes de tu cita.</p>
+            </div>
+
+            <div class="filtros">
+                <button type="button" class="filtro-btn activo" data-categoria="todos">Todos</button>
+                <button type="button" class="filtro-btn" data-categoria="gelish">Gelish</button>
+                <button type="button" class="filtro-btn" data-categoria="acrilico">Acrílico</button>
+                <button type="button" class="filtro-btn" data-categoria="nailart">Nail Art</button>
+            </div>
+
+            <div class="galeria-grid">
+                <div class="foto" data-categoria="gelish">
+                    <img src="https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&w=800&q=80" alt="Gelish tono natural">
+                    <div class="foto-info">
+                        <span>Gelish Nude</span>
+                        <small>Acabado natural</small>
+                    </div>
+                </div>
+
+                <div class="foto" data-categoria="gelish">
+                    <img src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=800&q=80" alt="Gelish rosado suave">
+                    <div class="foto-info">
+                        <span>Gelish Soft Pink</span>
+                        <small>Brillo espejo</small>
+                    </div>
+                </div>
+
+                <div class="foto" data-categoria="acrilico">
+                    <img src="https://images.unsplash.com/photo-1632345031435-8727f6897d53?auto=format&fit=crop&w=800&q=80" alt="Uñas acrílicas estilizadas">
+                    <div class="foto-info">
+                        <span>Acrílico Almendra</span>
+                        <small>Estructura estilizada</small>
+                    </div>
+                </div>
+
+                <div class="foto" data-categoria="acrilico">
+                    <img src="https://images.unsplash.com/photo-1607779097040-26e80aa78e66?auto=format&fit=crop&w=800&q=80" alt="Acrílico clásico elegante">
+                    <div class="foto-info">
+                        <span>Acrílico Clásico</span>
+                        <small>Largo mediano</small>
+                    </div>
+                </div>
+
+                <div class="foto" data-categoria="nailart">
+                    <img src="https://images.unsplash.com/photo-1519014816548-bf5fe059798b?auto=format&fit=crop&w=800&q=80" alt="Diseño nail art">
+                    <div class="foto-info">
+                        <span>Nail Art Detalle</span>
+                        <small>Diseño personalizado</small>
+                    </div>
+                </div>
+
+                <div class="foto" data-categoria="nailart">
+                    <img src="https://images.unsplash.com/photo-1610992015732-2449b76344bc?auto=format&fit=crop&w=800&q=80" alt="Nail art artístico">
+                    <div class="foto-info">
+                        <span>Nail Art Editorial</span>
+                        <small>Efectos y trazos</small>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CONTACTO -->
+        <section id="contacto" class="seccion-vista">
+            <div class="seccion-encabezado">
+                <h2>Contacto y Horarios</h2>
+                <p>Agenda con anticipación o escríbenos para dudas sobre diseños.</p>
+            </div>
+
+            <div class="contacto-card">
+                <p><strong>Horario:</strong> Lunes a Sábado de 10:00 AM a 7:00 PM</p>
+                <p><strong>Teléfono / WhatsApp:</strong> +52 55 1234 5678</p>
+                <p><strong>Correo:</strong> hola@luxestudio.mx</p>
+                <p><strong>Ubicación:</strong> Av. Principal #123, Col. Centro</p>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <p><strong>Luxe Studio</strong> · Lunes a Sábado de 10:00 AM a 7:00 PM</p>
+        <p>Contacto: +52 55 1234 5678 · hola@luxestudio.mx</p>
+        <p class="copy">&copy; 2026 Luxe Studio. Proyecto escolar de desarrollo web.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
